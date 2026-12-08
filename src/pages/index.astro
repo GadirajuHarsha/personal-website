@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import profilePicture from '../photos/profile_picture.jpg';
 
 const about = await getEntry('pages', 'about');
 if (!about) {
@@ -16,17 +18,17 @@ const { Content } = await render(about);
   activeNav="about"
 >
   <article>
-    {about.data.avatar && (
-      <img
-        class="avatar"
-        src={about.data.avatar}
-        alt="harsha"
-        width="264"
-        height="264"
-        decoding="async"
-        fetchpriority="high"
-      />
-    )}
+    <Image
+      class="avatar"
+      src={profilePicture}
+      alt="harsha"
+      width={216}
+      height={216}
+      densities={[1, 2]}
+      decoding="async"
+      loading="eager"
+      fetchpriority="high"
+    />
     <h1>{about.data.title}</h1>
     {about.data.subtitle && <p class="page-subtitle">{about.data.subtitle}</p>}
     <Content />

@@ -51,9 +51,6 @@ content:
       - name: subtitle
         label: Subtitle
         type: string
-      - name: avatar
-        label: Avatar URL
-        type: string
       - name: body
         label: Body
         type: rich-text

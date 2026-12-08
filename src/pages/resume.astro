@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import resumePdf from '../documents/Harsha_Gadiraju_Resume.pdf';
+---
+
+<BaseLayout
+  title="resume"
+  description="resume of harsha gadiraju."
+  activeNav="resume"
+  wide={true}
+>
+  <h1>resume</h1>
+  <p class="resume-actions">
+    <a href={resumePdf} target="_blank" rel="noopener">open pdf</a>
+    <span class="resume-sep" aria-hidden="true">/</span>
+    <a href={resumePdf} download="Harsha_Gadiraju_Resume.pdf">download pdf</a>
+  </p>
+
+  <iframe
+    class="resume-frame"
+    src={`${resumePdf}#view=FitH`}
+    title="harsha gadiraju resume"
+  >
+    <p>
+      your browser cannot display embedded pdfs.{' '}
+      <a href={resumePdf} download="Harsha_Gadiraju_Resume.pdf">download the resume pdf</a>.
+    </p>
+  </iframe>
+</BaseLayout>

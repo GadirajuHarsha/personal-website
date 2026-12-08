@@ -6,13 +6,15 @@ import { SITE } from '../site.config';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'about' | 'learning';
+  activeNav?: 'about' | 'resume' | 'learning';
+  wide?: boolean;
 }
 
 const {
   title,
   description = SITE.description,
   activeNav,
+  wide = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title.toLowerCase()} — ${SITE.title}` : SITE.title;
@@ -57,12 +59,13 @@ const lastPostedText = latestPost
       <div class="container nav-row">
         <nav class="site-nav" aria-label="main navigation">
           <a href="/" aria-current={activeNav === 'about' ? 'page' : undefined}>about</a>
+          <a href="/resume/" aria-current={activeNav === 'resume' ? 'page' : undefined}>resume</a>
           <a href="/learning/" aria-current={activeNav === 'learning' ? 'page' : undefined}>learning</a>
         </nav>
       </div>
     </header>
 
-    <main class="container">
+    <main class={wide ? 'container container-wide' : 'container'}>
       <slot />
     </main>
 
