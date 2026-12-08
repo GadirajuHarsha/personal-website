@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+import { SITE } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'about' | 'learning';
+}
+
+const {
+  title,
+  description = SITE.description,
+  activeNav,
+} = Astro.props;
+
+const pageTitle = title ? `${title.toLowerCase()} — ${SITE.title}` : SITE.title;
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+
+const posts = await getCollection('learning', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true
+);
+const latestPost = posts.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+)[0];
+
+const lastPostedText = latestPost
+  ? latestPost.data.date
+      .toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+      })
+      .toLowerCase()
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description.toLowerCase()} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231e1f21'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23e3e5e8'%3Eh%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <nav class="site-nav" aria-label="main navigation">
+          <a href="/" aria-current={activeNav === 'about' ? 'page' : undefined}>about</a>
+          <a href="/learning/" aria-current={activeNav === 'learning' ? 'page' : undefined}>learning</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        {latestPost && lastPostedText ? (
+          <span>
+            last posted{' '}
+            <time datetime={latestPost.data.date.toISOString().slice(0, 10)}>
+              {lastPostedText}
+            </time>
+          </span>
+        ) : (
+          <span>no posts yet</span>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

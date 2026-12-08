@@ -1,0 +1,250 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allPosts = await getCollection('learning', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true
+);
+
+const posts = allPosts.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const allTags = Array.from(
+  new Set(
+    posts.flatMap((post) => (post.data.tags ?? []).map((t) => t.toLowerCase()))
+  )
+).sort();
+
+const toSearchText = (post: (typeof posts)[number]) => {
+  const plainBody = (post.body ?? '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/```[\w-]*\n?/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`~|]/g, ' ');
+
+  return [
+    post.data.title,
+    post.data.description ?? '',
+    ...(post.data.tags ?? []),
+    plainBody,
+  ]
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+};
+
+const searchIndex = posts.map((post) => ({
+  id: post.id,
+  tags: (post.data.tags ?? []).map((t) => t.toLowerCase()),
+  text: toSearchText(post),
+}));
+
+const formatDate = (date: Date) =>
+  date
+    .toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    })
+    .toLowerCase();
+---
+
+<BaseLayout
+  title="learning"
+  description="notes and write-ups on things i have learned."
+  activeNav="learning"
+>
+  <h1>learning</h1>
+  <p class="page-subtitle">notes and write-ups on things i have learned.</p>
+
+  {posts.length === 0 ? (
+    <p>no posts yet.</p>
+  ) : (
+    <>
+      <div class="learning-controls">
+        <input
+          id="learning-search"
+          class="search-input"
+          type="search"
+          placeholder="search titles & content..."
+          aria-label="search titles and content"
+          autocomplete="off"
+        />
+
+        {allTags.length > 0 && (
+          <div class="tag-filter-bar" role="group" aria-label="filter by tag">
+            <button
+              type="button"
+              class="tag-filter is-active"
+              data-tag=""
+              aria-pressed="true"
+            >
+              all
+            </button>
+            {allTags.map((tag) => (
+              <button
+                type="button"
+                class="tag-filter"
+                data-tag={tag}
+                aria-pressed="false"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <p id="learning-status" class="learning-status" aria-live="polite"></p>
+      </div>
+
+      <ul class="post-list" id="learning-list">
+        {posts.map((post) => {
+          const postTags = (post.data.tags ?? []).map((t) => t.toLowerCase());
+          return (
+            <li class="post-item" data-id={post.id}>
+              <div class="post-item-header">
+                <a class="post-item-title" href={`/learning/${post.id}/`}>
+                  {post.data.title}
+                </a>
+                <time
+                  class="post-item-date"
+                  datetime={post.data.date.toISOString().slice(0, 10)}
+                >
+                  {formatDate(post.data.date)}
+                </time>
+              </div>
+              {post.data.description && (
+                <p class="post-item-desc">{post.data.description}</p>
+              )}
+              {postTags.length > 0 && (
+                <div class="post-tags">
+                  {postTags.map((tag) => (
+                    <button
+                      type="button"
+                      class="tag"
+                      data-filter-tag={tag}
+                    >
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      <script
+        is:inline
+        type="application/json"
+        id="learning-index"
+        set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}
+      />
+
+      <script is:inline>
+        (() => {
+          const indexEl = document.getElementById('learning-index');
+          const searchEl = document.getElementById('learning-search');
+          const statusEl = document.getElementById('learning-status');
+          const items = Array.from(document.querySelectorAll('#learning-list .post-item'));
+          const filterButtons = Array.from(document.querySelectorAll('.tag-filter'));
+          const postTagButtons = Array.from(document.querySelectorAll('[data-filter-tag]'));
+          if (!indexEl || !searchEl || !items.length) return;
+
+          const entries = new Map(
+            JSON.parse(indexEl.textContent || '[]').map((entry) => [entry.id, entry])
+          );
+          const selectedTags = new Set();
+
+          const params = new URLSearchParams(window.location.search);
+          const initialQ = params.get('q') || '';
+          const initialTags = params.getAll('tag').map((t) => t.toLowerCase()).filter(Boolean);
+          searchEl.value = initialQ;
+          initialTags.forEach((t) => selectedTags.add(t));
+
+          const syncUrl = (query) => {
+            const next = new URLSearchParams();
+            if (query) next.set('q', query);
+            selectedTags.forEach((tag) => next.append('tag', tag));
+            const qs = next.toString();
+            const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+            window.history.replaceState(null, '', url);
+          };
+
+          const update = (shouldSyncUrl = true) => {
+            const rawQuery = searchEl.value.trim().toLowerCase();
+            const terms = rawQuery ? rawQuery.split(/\s+/) : [];
+            let visibleCount = 0;
+
+            for (const item of items) {
+              const entry = entries.get(item.dataset.id);
+              if (!entry) continue;
+              const matchesTags =
+                selectedTags.size === 0 ||
+                Array.from(selectedTags).every((tag) => entry.tags.includes(tag));
+              const matchesQuery =
+                terms.length === 0 || terms.every((term) => entry.text.includes(term));
+              const visible = matchesTags && matchesQuery;
+              item.hidden = !visible;
+              if (visible) visibleCount += 1;
+            }
+
+            for (const btn of filterButtons) {
+              const tag = btn.dataset.tag || '';
+              const active = tag === '' ? selectedTags.size === 0 : selectedTags.has(tag);
+              btn.classList.toggle('is-active', active);
+              btn.setAttribute('aria-pressed', String(active));
+            }
+
+            if (statusEl) {
+              if (visibleCount === 0) {
+                statusEl.textContent = 'no matching posts.';
+              } else if (terms.length > 0 || selectedTags.size > 0) {
+                statusEl.textContent = `showing ${visibleCount} of ${items.length} ${items.length === 1 ? 'post' : 'posts'}`;
+              } else {
+                statusEl.textContent = '';
+              }
+            }
+
+            if (shouldSyncUrl) syncUrl(rawQuery);
+          };
+
+          searchEl.addEventListener('input', () => update(true));
+
+          filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const tag = btn.dataset.tag || '';
+              if (!tag) {
+                selectedTags.clear();
+              } else if (selectedTags.has(tag)) {
+                selectedTags.delete(tag);
+              } else {
+                selectedTags.add(tag);
+              }
+              update(true);
+            });
+          });
+
+          postTagButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const tag = btn.dataset.filterTag || '';
+              if (!tag) return;
+              if (selectedTags.has(tag)) {
+                selectedTags.delete(tag);
+              } else {
+                selectedTags.add(tag);
+              }
+              update(true);
+            });
+          });
+
+          update(false);
+        })();
+      </script>
+    </>
+  )}
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('learning', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date
+  .toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+  .toLowerCase();
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  activeNav="learning"
+>
+  <a class="back-link back-link-top" href="/learning/">&larr; back to learning</a>
+
+  <article>
+    <h1>{post.data.title}</h1>
+    <div class="post-meta">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>
+        {formattedDate}
+      </time>
+      {post.data.tags && post.data.tags.length > 0 && (
+        <span class="tag-list">
+          {post.data.tags.map((tag) => (
+            <a class="tag" href={`/learning/?tag=${encodeURIComponent(tag.toLowerCase())}`}>
+              {tag}
+            </a>
+          ))}
+        </span>
+      )}
+    </div>
+
+    <Content />
+  </article>
+
+  <a class="back-link" href="/learning/">&larr; back to learning</a>
+</BaseLayout>
