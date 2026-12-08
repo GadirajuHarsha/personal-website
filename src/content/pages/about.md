@@ -1,6 +1,6 @@
 ---
 title: welcome!
-avatar: https://github.com/GadirajuHarsha.png?size=360
+avatar: https://github.com/GadirajuHarsha.png?size=528
 ---
 
 hi, i'm harsha! this is where i document things i'm currently learning, building, or curious about. take a look at the [learning](/learning/) tab to check out what i'm up to!

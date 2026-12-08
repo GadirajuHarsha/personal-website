@@ -229,8 +229,8 @@ svg[id^="mermaid"] {
 
 /* Page & Post Headers */
 .avatar {
-  width: 176px;
-  height: 176px;
+  width: 264px;
+  height: 264px;
   border-radius: 50%;
   object-fit: cover;
   margin: 0 0 1.25rem;
