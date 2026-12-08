@@ -22,6 +22,7 @@ const toSearchText = (post: (typeof posts)[number]) => {
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/```[\w-]*\n?/g, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/\+\+/g, ' ')
     .replace(/[#>*_`~|]/g, ' ');
 
   return [

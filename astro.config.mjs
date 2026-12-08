@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeMermaid from 'rehype-mermaid';
+import remarkUnderline from './src/plugins/remark-underline.mjs';
 
 export default defineConfig({
   site: 'https://hgadcloud.org',
@@ -19,6 +20,7 @@ export default defineConfig({
       theme: 'github-dark-dimmed',
     },
     processor: unified({
+      remarkPlugins: [remarkUnderline],
       rehypePlugins: [
         [
           rehypeMermaid,

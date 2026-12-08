@@ -135,6 +135,12 @@ a:hover {
   text-decoration-color: var(--text-strong);
 }
 
+u,
+ins {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 ul,
 ol {
   margin: 0 0 1.25rem;
