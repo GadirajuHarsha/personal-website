@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
+import rehypeMathjax from 'rehype-mathjax';
 import rehypeMermaid from 'rehype-mermaid';
+import remarkMath from 'remark-math';
+import remarkDisplayMath from './src/plugins/remark-display-math.mjs';
 import remarkUnderline from './src/plugins/remark-underline.mjs';
 
 export default defineConfig({
@@ -20,7 +23,7 @@ export default defineConfig({
       theme: 'github-dark-dimmed',
     },
     processor: unified({
-      remarkPlugins: [remarkUnderline],
+      remarkPlugins: [remarkUnderline, remarkMath, remarkDisplayMath],
       rehypePlugins: [
         [
           rehypeMermaid,
@@ -41,6 +44,7 @@ export default defineConfig({
             },
           },
         ],
+        rehypeMathjax,
       ],
     }),
   },
