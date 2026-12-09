@@ -1,30 +1,86 @@
 ---
+import { Image } from 'astro:assets';
+import InlineLinks from '../components/InlineLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { EXPERIENCES, PROJECTS, RESUME_INTRO } from '../data/resume';
 import resumePdf from '../documents/Harsha_Gadiraju_Resume.pdf';
 ---
 
 <BaseLayout
   title="resume"
-  description="resume of harsha gadiraju."
+  description="experience and projects of harsha gadiraju."
   activeNav="resume"
-  wide={true}
   lowercase={true}
 >
-  <h1>resume</h1>
   <p class="resume-actions">
-    <a href={resumePdf} target="_blank" rel="noopener">open pdf</a>
-    <span class="resume-sep" aria-hidden="true">/</span>
-    <a href={resumePdf} download="Harsha_Gadiraju_Resume.pdf">download pdf</a>
+    <a href={resumePdf} target="_blank" rel="noopener">click to view the pdf version of my resume</a>
   </p>
 
-  <iframe
-    class="resume-frame"
-    src={`${resumePdf}#view=FitH`}
-    title="harsha gadiraju resume"
-  >
-    <p>
-      your browser cannot display embedded pdfs.{' '}
-      <a href={resumePdf} download="Harsha_Gadiraju_Resume.pdf">download the resume pdf</a>.
-    </p>
-  </iframe>
+  <p class="resume-intro">{RESUME_INTRO}</p>
+
+  <section class="resume-section" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">experience</h2>
+    <ul class="resume-list">
+      {EXPERIENCES.map((item) => (
+        <li class="resume-entry">
+          <div class="resume-entry-head">
+            <Image
+              class="resume-logo"
+              src={item.logo}
+              alt={item.logoAlt}
+              width={40}
+              height={40}
+              densities={[1, 2]}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="resume-entry-meta">
+              <div class="resume-entry-top">
+                <strong class="resume-org">{item.org}</strong>
+                <span class="resume-dates">{item.dates}</span>
+              </div>
+              <div class="resume-role">
+                {item.role}
+                {item.location ? ` · ${item.location}` : ''}
+              </div>
+            </div>
+          </div>
+
+          <p class="resume-blurb">
+            <InlineLinks text={item.blurb} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="resume-section" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">projects</h2>
+    <ul class="resume-list">
+      {PROJECTS.map((project) => (
+        <li class="resume-entry">
+          <div class="resume-entry-top">
+            <strong class="resume-org">
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target={project.link.startsWith('http') ? '_blank' : undefined}
+                  rel={project.link.startsWith('http') ? 'noopener' : undefined}
+                >
+                  {project.name}
+                </a>
+              ) : (
+                project.name
+              )}
+            </strong>
+          </div>
+          <div class="resume-stack">{project.stack}</div>
+
+          <p class="resume-blurb">
+            <InlineLinks text={project.blurb} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>

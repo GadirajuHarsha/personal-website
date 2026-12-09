@@ -2,7 +2,7 @@
 title: welcome!
 ---
 
-hi, i'm harsha! this is where i document things i'm currently learning, building, or curious about. take a look at the [learning](/learning/) tab to check out what i'm up to!
+hi, i'm harsha! this is where i document things i'm currently learning, building, or curious about. take a look at the [learning](/learning/) tab to check out what i'm up to, or the [resume](/resume/) tab to see a bit more about my background!
 
 ## get in touch
 

@@ -45,10 +45,6 @@ body {
   padding: 0 1.25rem;
 }
 
-.container-wide {
-  max-width: 880px;
-}
-
 /* Header & Navigation */
 .site-header {
   padding: 2rem 0 1.25rem;
@@ -438,25 +434,104 @@ mjx-container[jax="SVG"] svg {
   margin-bottom: 1.5rem;
 }
 
-/* Resume PDF Embed */
+/* Resume */
 .resume-actions {
   color: var(--muted);
-  font-size: 0.92rem;
-  margin-top: -0.25rem;
+  font-size: 0.94rem;
+  margin-top: 0;
   margin-bottom: 1.15rem;
 }
 
-.resume-sep {
-  margin: 0 0.4rem;
+.resume-intro {
+  margin: 0 0 2rem;
+  color: var(--text);
+  font-size: 1rem;
 }
 
-.resume-frame {
-  display: block;
-  width: 100%;
-  height: 82vh;
-  min-height: 680px;
+.resume-section {
+  margin-top: 2rem;
+}
+
+.resume-section > h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.resume-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.resume-entry {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.resume-entry:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-entry-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.resume-logo {
+  width: 40px;
+  height: 40px;
+  margin: 0.1rem 0 0;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background-color: var(--surface);
+  flex-shrink: 0;
+}
+
+.resume-entry-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.resume-org {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resume-dates {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.resume-role {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 0.12rem;
+}
+
+.resume-stack {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.resume-blurb {
+  margin: 0.75rem 0 0;
+  color: var(--text);
+  font-size: 0.96rem;
 }
 
 @media (max-width: 560px) {
@@ -464,13 +539,9 @@ mjx-container[jax="SVG"] svg {
     font-size: 17px;
   }
 
-  .post-item-header {
+  .post-item-header,
+  .resume-entry-top {
     flex-direction: column;
     gap: 0.2rem;
-  }
-
-  .resume-frame {
-    height: 70vh;
-    min-height: 480px;
   }
 }

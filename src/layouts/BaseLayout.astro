@@ -7,7 +7,6 @@ interface Props {
   title?: string;
   description?: string;
   activeNav?: 'about' | 'resume' | 'learning';
-  wide?: boolean;
   lowercase?: boolean;
 }
 
@@ -15,7 +14,6 @@ const {
   title,
   description = SITE.description,
   activeNav,
-  wide = false,
   lowercase = false,
 } = Astro.props;
 
@@ -38,7 +36,7 @@ const lastPostedText = latestPost
       .toLowerCase()
   : null;
 
-const mainClass = ['container', wide && 'container-wide', lowercase && 'is-lowercase']
+const mainClass = ['container', lowercase && 'is-lowercase']
   .filter(Boolean)
   .join(' ');
 ---

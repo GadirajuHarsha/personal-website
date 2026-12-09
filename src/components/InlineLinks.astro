@@ -1,0 +1,38 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+const tokens: Array<{ text: string; href?: string }> = [];
+const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+let lastIndex = 0;
+
+for (const match of text.matchAll(pattern)) {
+  const idx = match.index ?? 0;
+  if (idx > lastIndex) {
+    tokens.push({ text: text.slice(lastIndex, idx) });
+  }
+  tokens.push({ text: match[1], href: match[2] });
+  lastIndex = idx + match[0].length;
+}
+
+if (lastIndex < text.length) {
+  tokens.push({ text: text.slice(lastIndex) });
+}
+---
+
+{tokens.map((part) =>
+  part.href ? (
+    <a
+      href={part.href}
+      target={part.href.startsWith('http') ? '_blank' : undefined}
+      rel={part.href.startsWith('http') ? 'noopener' : undefined}
+    >
+      {part.text}
+    </a>
+  ) : (
+    part.text
+  )
+)}
