@@ -274,11 +274,21 @@ mjx-container[jax="SVG"] svg {
   font-size: 1.05rem;
 }
 
+.post-description {
+  color: var(--muted);
+  font-size: 1.02rem;
+  margin: -0.25rem 0 0.9rem;
+}
+
 .post-meta {
   color: var(--muted);
   font-size: 0.9rem;
   margin-top: -0.35rem;
   margin-bottom: 1.75rem;
+}
+
+.post-description + .post-meta {
+  margin-top: 0;
 }
 
 .tag-list {
