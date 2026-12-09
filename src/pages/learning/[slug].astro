@@ -1,11 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedLearningPosts } from '../../lib/learning';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('learning', ({ data }) =>
-    import.meta.env.PROD ? !data.draft : true
-  );
+  const posts = await getSortedLearningPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -15,14 +14,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const formattedDate = post.data.date
-  .toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
-  .toLowerCase();
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <BaseLayout
@@ -30,7 +27,7 @@ const formattedDate = post.data.date
   description={post.data.description}
   activeNav="learning"
 >
-  <a class="back-link back-link-top" href="/learning/">&larr; back to learning</a>
+  <a class="back-link back-link-top is-lowercase" href="/learning/">&larr; back to learning</a>
 
   <article>
     <h1>{post.data.title}</h1>
@@ -52,5 +49,5 @@ const formattedDate = post.data.date
     <Content />
   </article>
 
-  <a class="back-link" href="/learning/">&larr; back to learning</a>
+  <a class="back-link is-lowercase" href="/learning/">&larr; back to learning</a>
 </BaseLayout>

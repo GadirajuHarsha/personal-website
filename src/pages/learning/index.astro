@@ -1,20 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedLearningPosts } from '../../lib/learning';
 
-const allPosts = await getCollection('learning', ({ data }) =>
-  import.meta.env.PROD ? !data.draft : true
-);
+const posts = await getSortedLearningPosts();
 
-const posts = allPosts.sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const tagLabels = new Map<string, string>();
+for (const post of posts) {
+  for (const tag of post.data.tags ?? []) {
+    const key = tag.toLowerCase();
+    if (!tagLabels.has(key)) tagLabels.set(key, tag);
+  }
+}
 
-const allTags = Array.from(
-  new Set(
-    posts.flatMap((post) => (post.data.tags ?? []).map((t) => t.toLowerCase()))
-  )
-).sort();
+const allTags = Array.from(tagLabels.entries())
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([key, label]) => ({ key, label }));
 
 const toSearchText = (post: (typeof posts)[number]) => {
   const plainBody = (post.body ?? '')
@@ -44,14 +44,12 @@ const searchIndex = posts.map((post) => ({
 }));
 
 const formatDate = (date: Date) =>
-  date
-    .toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      timeZone: 'UTC',
-    })
-    .toLowerCase();
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
 <BaseLayout
@@ -59,11 +57,11 @@ const formatDate = (date: Date) =>
   description="notes and write-ups on things i have learned."
   activeNav="learning"
 >
-  <h1>learning</h1>
-  <p class="page-subtitle">notes and write-ups on things i have learned.</p>
+  <h1 class="is-lowercase">learning</h1>
+  <p class="page-subtitle is-lowercase">notes and write-ups on things i have learned.</p>
 
   {posts.length === 0 ? (
-    <p>no posts yet.</p>
+    <p class="is-lowercase">no posts yet.</p>
   ) : (
     <>
       <div class="learning-controls">
@@ -86,14 +84,14 @@ const formatDate = (date: Date) =>
             >
               all
             </button>
-            {allTags.map((tag) => (
+            {allTags.map(({ key, label }) => (
               <button
                 type="button"
                 class="tag-filter"
-                data-tag={tag}
+                data-tag={key}
                 aria-pressed="false"
               >
-                {tag}
+                {label}
               </button>
             ))}
           </div>
@@ -104,7 +102,7 @@ const formatDate = (date: Date) =>
 
       <ul class="post-list" id="learning-list">
         {posts.map((post) => {
-          const postTags = (post.data.tags ?? []).map((t) => t.toLowerCase());
+          const postTags = post.data.tags ?? [];
           return (
             <li class="post-item" data-id={post.id}>
               <div class="post-item-header">
@@ -127,7 +125,7 @@ const formatDate = (date: Date) =>
                     <button
                       type="button"
                       class="tag"
-                      data-filter-tag={tag}
+                      data-filter-tag={tag.toLowerCase()}
                     >
                       {tag}
                     </button>
@@ -177,8 +175,8 @@ const formatDate = (date: Date) =>
           };
 
           const update = (shouldSyncUrl = true) => {
-            const rawQuery = searchEl.value.trim().toLowerCase();
-            const terms = rawQuery ? rawQuery.split(/\s+/) : [];
+            const rawQuery = searchEl.value.trim();
+            const terms = rawQuery ? rawQuery.toLowerCase().split(/\s+/) : [];
             let visibleCount = 0;
 
             for (const item of items) {

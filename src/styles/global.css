@@ -32,6 +32,9 @@ body {
   flex-direction: column;
   background-color: var(--bg);
   color: var(--text);
+}
+
+.is-lowercase {
   text-transform: lowercase;
 }
 
@@ -50,6 +53,7 @@ body {
 .site-header {
   padding: 2rem 0 1.25rem;
   border-bottom: 1px solid var(--border);
+  text-transform: lowercase;
 }
 
 .nav-row {
@@ -94,6 +98,7 @@ main.container {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
+  text-transform: lowercase;
 }
 
 /* Typography & Prose */
@@ -314,7 +319,6 @@ mjx-container[jax="SVG"] svg {
   border: 1px solid var(--border);
   padding: 0.55rem 0.75rem;
   outline: none;
-  text-transform: lowercase;
 }
 
 .search-input::placeholder {
@@ -340,7 +344,6 @@ mjx-container[jax="SVG"] svg {
   border: 1px solid var(--border);
   padding: 0.18rem 0.55rem;
   cursor: pointer;
-  text-transform: lowercase;
 }
 
 .tag-filter:hover {
