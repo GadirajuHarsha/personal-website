@@ -1,6 +1,6 @@
 ---
 title: My "Ebbinghaus" Distributed KV-Store Project
-date: 2026-12-08
+date: 2026-12-09
 description: >-
   Abridged architecture deep-dive from my GitHub:
   https://github.com/GadirajuHarsha/ebbinghaus-store
