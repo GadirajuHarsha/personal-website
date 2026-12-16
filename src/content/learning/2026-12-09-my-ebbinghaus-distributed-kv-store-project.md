@@ -1,16 +1,12 @@
 ---
-title: My "Ebbinghaus" Distributed KV-Store Project
+title: my "ebbinghaus" distributed kv-store project
 date: 2026-12-09
-description: >-
-  Abridged architecture deep-dive from my GitHub:
-  https://github.com/GadirajuHarsha/ebbinghaus-store
+description: abridged architecture deep-dive from my github
 tags:
   - projects
   - computer science
 draft: false
 ---
-# Architecture Guide
-
 Hello, thanks for coming to read more about my project! I really enjoyed the process of designing and implementing it, so I hope that this breakdown helps you better understand it :)
 
 I built this project to explore what happens when you take the classical Log-Structured Merge-tree (LSM-tree) architecture used in production databases like RocksDB, and redesign its eviction and compaction policies around exponential time-decay and access frequency.
