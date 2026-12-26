@@ -2,6 +2,9 @@
 title: the moon and some of its stories
 date: 2026-12-24
 description: it looks hella cool
+tags:
+  - space
+  - history
 draft: false
 ---
 its christmas eve. i took a look outside the window while i was driving and saw that the moon looked overly beautiful tonight.
