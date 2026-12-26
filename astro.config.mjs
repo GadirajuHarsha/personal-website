@@ -8,7 +8,7 @@ import remarkDisplayMath from './src/plugins/remark-display-math.mjs';
 import remarkUnderline from './src/plugins/remark-underline.mjs';
 
 export default defineConfig({
-  site: 'https://hgadcloud.org',
+  site: 'https://harshagadiraju.me',
   output: 'static',
   devToolbar: {
     enabled: false,
