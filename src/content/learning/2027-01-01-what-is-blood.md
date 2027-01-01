@@ -12,7 +12,7 @@ i was on youtube and saw a short about a new language called “blood”
 
 strange name aside, the premise of the language seemed interesting and i wanted to learn more about it (and decided to document my findings)
 
-its a compiled and memory safe systems programming language made by the team behind opencode. its similar to rust in many ways, but its primary goal is to make feedback loops very fast and become the de facto language for ai coding agents to program in
+its a compiled and memory safe systems programming language made by the team behind opencode (32.6k github stars in 9 days 👀). its similar to rust in many ways, but its primary goal is to make feedback loops very fast in order to become the de facto language for ai coding agents to program in
 
 *how are they approaching this?*
 
