@@ -30,7 +30,7 @@ cool fact: blood’s compiler itself is written in blood, which shows that its n
 
 so overall the language seems very cool, but its still in pre-alpha and syntax/standard library arent set yet, so the language isn’t ready for production use
 
-and the ownership checker and cryptography are also not fully robust yet, with known gaps that allow unsafe programs to compile
+and the ownership checker and cryptography are not fully robust yet, with known gaps that allow unsafe programs to compile
 
 so its worse than rust for now, but i think the idea of optimizing a language for ai agent use is a major development in swe, since we’re already seeing how languages with stricter rules, such as rust, do well with ai coding agents and result in generally cleaner and less “ai slop”-esque code
 
